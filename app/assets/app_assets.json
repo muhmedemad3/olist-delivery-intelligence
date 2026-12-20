@@ -1,0 +1,375 @@
+{
+ "state_centres": {
+  "AC": [
+   -9.962,
+   -67.8306
+  ],
+  "AL": [
+   -9.6369,
+   -35.7541
+  ],
+  "AM": [
+   -3.0897,
+   -60.012
+  ],
+  "AP": [
+   0.0312,
+   -51.0743
+  ],
+  "BA": [
+   -12.9563,
+   -38.9577
+  ],
+  "CE": [
+   -3.7897,
+   -38.5852
+  ],
+  "DF": [
+   -15.8177,
+   -47.9393
+  ],
+  "ES": [
+   -20.2945,
+   -40.3208
+  ],
+  "GO": [
+   -16.6829,
+   -49.2657
+  ],
+  "MA": [
+   -3.2881,
+   -44.2983
+  ],
+  "MG": [
+   -19.921,
+   -43.9794
+  ],
+  "MS": [
+   -20.4823,
+   -54.6143
+  ],
+  "MT": [
+   -15.2446,
+   -56.0392
+  ],
+  "PA": [
+   -1.4629,
+   -48.4842
+  ],
+  "PB": [
+   -7.1251,
+   -35.4888
+  ],
+  "PE": [
+   -8.0815,
+   -34.9535
+  ],
+  "PI": [
+   -5.0995,
+   -42.7631
+  ],
+  "PR": [
+   -25.3841,
+   -50.6182
+  ],
+  "RJ": [
+   -22.8745,
+   -43.2421
+  ],
+  "RN": [
+   -5.8354,
+   -35.2635
+  ],
+  "RO": [
+   -10.4314,
+   -63.0216
+  ],
+  "RR": [
+   2.823,
+   -60.6984
+  ],
+  "RS": [
+   -29.7953,
+   -51.2493
+  ],
+  "SC": [
+   -27.0992,
+   -49.0351
+  ],
+  "SE": [
+   -10.9272,
+   -37.0714
+  ],
+  "SP": [
+   -23.525,
+   -46.6877
+  ],
+  "TO": [
+   -10.1819,
+   -48.327
+  ]
+ },
+ "categories": [
+  "agro_industry_and_commerce",
+  "air_conditioning",
+  "art",
+  "arts_and_craftmanship",
+  "audio",
+  "auto",
+  "baby",
+  "bed_bath_table",
+  "books_general_interest",
+  "books_imported",
+  "books_technical",
+  "cds_dvds_musicals",
+  "christmas_supplies",
+  "cine_photo",
+  "computers",
+  "computers_accessories",
+  "consoles_games",
+  "construction_tools_construction",
+  "construction_tools_lights",
+  "construction_tools_safety",
+  "cool_stuff",
+  "costruction_tools_garden",
+  "costruction_tools_tools",
+  "diapers_and_hygiene",
+  "drinks",
+  "dvds_blu_ray",
+  "electronics",
+  "fashio_female_clothing",
+  "fashion_bags_accessories",
+  "fashion_childrens_clothes",
+  "fashion_male_clothing",
+  "fashion_shoes",
+  "fashion_sport",
+  "fashion_underwear_beach",
+  "fixed_telephony",
+  "flowers",
+  "food",
+  "food_drink",
+  "furniture_bedroom",
+  "furniture_decor",
+  "furniture_living_room",
+  "furniture_mattress_and_upholstery",
+  "garden_tools",
+  "health_beauty",
+  "home_appliances",
+  "home_appliances_2",
+  "home_comfort_2",
+  "home_confort",
+  "home_construction",
+  "housewares",
+  "industry_commerce_and_business",
+  "kitchen_dining_laundry_garden_furniture",
+  "la_cuisine",
+  "luggage_accessories",
+  "market_place",
+  "music",
+  "musical_instruments",
+  "office_furniture",
+  "party_supplies",
+  "pc_gamer",
+  "perfumery",
+  "pet_shop",
+  "portateis_cozinha_e_preparadores_de_alimentos",
+  "security_and_services",
+  "signaling_and_security",
+  "small_appliances",
+  "small_appliances_home_oven_and_coffee",
+  "sports_leisure",
+  "stationery",
+  "tablets_printing_image",
+  "telephony",
+  "toys",
+  "unknown",
+  "watches_gifts"
+ ],
+ "customer_states": [
+  "AC",
+  "AL",
+  "AM",
+  "AP",
+  "BA",
+  "CE",
+  "DF",
+  "ES",
+  "GO",
+  "MA",
+  "MG",
+  "MS",
+  "MT",
+  "PA",
+  "PB",
+  "PE",
+  "PI",
+  "PR",
+  "RJ",
+  "RN",
+  "RO",
+  "RR",
+  "RS",
+  "SC",
+  "SE",
+  "SP",
+  "TO"
+ ],
+ "seller_states": [
+  "AM",
+  "BA",
+  "CE",
+  "DF",
+  "ES",
+  "GO",
+  "MA",
+  "MG",
+  "MS",
+  "MT",
+  "PA",
+  "PB",
+  "PE",
+  "PI",
+  "PR",
+  "RJ",
+  "RN",
+  "RO",
+  "RS",
+  "SC",
+  "SE",
+  "SP"
+ ],
+ "payment_types": [
+  "boleto",
+  "credit_card",
+  "debit_card",
+  "voucher"
+ ],
+ "risk_quantiles": [
+  0.00026,
+  0.10219,
+  0.14185,
+  0.17595,
+  0.2084,
+  0.23133,
+  0.25241,
+  0.27213,
+  0.28732,
+  0.30097,
+  0.31363,
+  0.32335,
+  0.33662,
+  0.34532,
+  0.35463,
+  0.36421,
+  0.37337,
+  0.38166,
+  0.38899,
+  0.39663,
+  0.40344,
+  0.41064,
+  0.41654,
+  0.42259,
+  0.42875,
+  0.43414,
+  0.44087,
+  0.44664,
+  0.4516,
+  0.45609,
+  0.46163,
+  0.46634,
+  0.47085,
+  0.47634,
+  0.4817,
+  0.48776,
+  0.49252,
+  0.49745,
+  0.50237,
+  0.50661,
+  0.51141,
+  0.51593,
+  0.52007,
+  0.52435,
+  0.52854,
+  0.53234,
+  0.5365,
+  0.54107,
+  0.54463,
+  0.54847,
+  0.55277,
+  0.55692,
+  0.56096,
+  0.5649,
+  0.56866,
+  0.57285,
+  0.57703,
+  0.58095,
+  0.58578,
+  0.59041,
+  0.59435,
+  0.59874,
+  0.60221,
+  0.60632,
+  0.61052,
+  0.61443,
+  0.61851,
+  0.6231,
+  0.62798,
+  0.63318,
+  0.63762,
+  0.64286,
+  0.64805,
+  0.65311,
+  0.65853,
+  0.66381,
+  0.66967,
+  0.67551,
+  0.68076,
+  0.68761,
+  0.69561,
+  0.70279,
+  0.71022,
+  0.71798,
+  0.7254,
+  0.73443,
+  0.74404,
+  0.75352,
+  0.76177,
+  0.77046,
+  0.7777,
+  0.78694,
+  0.79634,
+  0.80569,
+  0.81594,
+  0.82612,
+  0.83723,
+  0.85246,
+  0.87229,
+  0.89413,
+  0.98115
+ ],
+ "segments": {
+  "0": {
+   "name": "Light, cheap, freight-heavy orders",
+   "text": "typical order: 250 g, R$ 33, 553 km; 25% of training orders; mean delivery 15.0 days"
+  },
+  "1": {
+   "name": "Standard parcels",
+   "text": "typical order: 1,400 g, R$ 120, 522 km; 49% of training orders; mean delivery 15.4 days"
+  },
+  "2": {
+   "name": "Local orders",
+   "text": "typical order: 517 g, R$ 60, 39 km; 18% of training orders; mean delivery 6.6 days"
+  },
+  "3": {
+   "name": "Heavy multi-item orders",
+   "text": "typical order: 2,220 g, R$ 150, 468 km; 9% of training orders; mean delivery 13.3 days"
+  }
+ },
+ "risk_reference": "12,507 orders from July-August 2018",
+ "metrics": {
+  "regression_test_mae": 3.8633672764830282,
+  "classification_roc_auc": 0.7207096226332874,
+  "classification_pr_auc": 0.11465712589350857,
+  "train_end": "2018-05-26 18:17:10.200000"
+ }
+}
