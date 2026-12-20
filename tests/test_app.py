@@ -31,11 +31,57 @@ def test_predictions_are_sane():
     assert predict_all({**BASE, "distance_km": 20.0}, models, assets)["predicted_days"] < predict_all({**BASE, "distance_km": 2500.0}, models, assets)["predicted_days"]
 
 
-def test_app_runs_and_rejects_promise_before_purchase():
-    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=120).run()
+def _app():
+    return AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=180).run()
+
+
+def _go(at, page):
+    at.sidebar.radio[0].set_value(page).run()
+    return at
+
+
+def test_every_page_renders_without_error():
+    at = _app()
     assert not at.exception
+    for page in ["Overview", "Dataset exploration", "Predict one order", "Batch prediction (CSV)", "Model comparison", "Order segments"]:
+        _go(at, page)
+        assert not at.exception, page
+
+
+def test_single_prediction_and_promise_validation():
+    at = _go(_app(), "Predict one order")
     at.button[0].click().run()
     assert not at.exception and at.metric[0].label == "Predicted delivery time"
     at.date_input[1].set_value(dt.date(2018, 8, 1))
     at.button[0].click().run()
     assert not at.exception and any("after the purchase" in e.value for e in at.error)
+
+
+def test_model_choice_changes_prediction():
+    at = _go(_app(), "Predict one order")
+    at.button[0].click().run()
+    first = at.metric[0].value
+    at.sidebar.selectbox[0].select("Linear Regression").run()
+    at.button[0].click().run()
+    assert not at.exception and at.metric[0].value != first
+
+
+def test_batch_validation_handles_messy_file():
+    import pandas as pd
+    from src.predict import predict_batch
+    models, assets = load_assets()
+    raw = pd.read_csv(ROOT / "sample_data" / "sample_orders_messy.csv")      # reordered columns, missing, unknown, invalid, extreme
+    res, rep = predict_batch(raw, models, assets)
+    assert len(res) == len(raw) and rep["n_rejected"] == 2 and rep["n_ok"] == len(raw) - 2
+    assert res.loc[res.status == "ok", "predicted_days"].between(0, 200).all()
+    assert res.loc[res.status == "rejected", "predicted_days"].isna().all() and res.notes[res.status == "rejected"].str.len().gt(0).all()
+    clean, rep2 = predict_batch(pd.read_csv(ROOT / "sample_data" / "sample_orders.csv"), models, assets)
+    assert rep2["n_rejected"] == 0
+    shuffled = pd.read_csv(ROOT / "sample_data" / "sample_orders.csv").sample(frac=1, axis=1, random_state=1)
+    again, _ = predict_batch(shuffled, models, assets)
+    assert np.allclose(clean.predicted_days, again.predicted_days)            # column order does not matter
+    try:
+        predict_batch(raw.drop(columns=["seller_state"]), models, assets)
+        raise AssertionError("missing column not detected")
+    except ValueError as e:
+        assert "seller_state" in str(e)

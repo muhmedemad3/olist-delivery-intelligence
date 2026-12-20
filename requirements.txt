@@ -12,4 +12,5 @@ ipykernel
 # later phases (models, bonus, app)
 shap
 streamlit
+plotly
 pytest

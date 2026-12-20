@@ -13,8 +13,8 @@ Predict **delivery time** (regression), **late delivery** (classification) and *
 | 1 | `01_Data_Analysis.ipynb`: project definition, data integration, split, cleaning, EDA, feature engineering, modeling plan | done |
 | 2 | `02_Model_Training.ipynb`: preprocessing pipeline, baselines, regression, classification, clustering, model export | done |
 | 3 | `03_Experiments_and_Bonus.ipynb`: experiments E01-E09, SHAP, robustness over time, dynamic threshold | done |
-| 4 | Streamlit app (`app/app.py`), tests | done |
-| 5 | final report and demo video | planned |
+| 4 | Streamlit app: overview, dataset exploration, single and CSV batch prediction, model selection and comparison, threshold explorer, segments; tests | done |
+| 5 | final report (PDF) and demo video | planned |
 
 ## Dataset
 
@@ -42,10 +42,12 @@ src/         shared code used by the notebooks and the Streamlit app
   experiments.py    small framework for the preprocessing experiments E01-E05
   predict.py        turns app inputs into the 24 model features and produces all predictions (no Streamlit imports)
   make_app_assets.py  builds app/assets/app_assets.json (state centres, risk reference, segment names); needs data/raw
+  train_candidates.py  trains/saves every candidate model of the app + comparison.json + app evidence files (needs data/raw)
   modeling.py       sklearn Pipelines (cleaner + scaling + encoding), metrics, forward-chaining CV helper, K-Means pipeline
 data/        raw/ (CSV from Kaggle) and processed/ (train/test parquet, created by notebook 01)
-models/      saved pipelines (joblib) + model_card.json (threshold, metrics, versions)
-app/         Streamlit app (app.py) and its lookup file (assets/app_assets.json)
+models/      deployed pipelines (joblib) + model_card.json; candidates/ (all models the app can use) + comparison.json
+app/         Streamlit app: app.py (router + sidebar), views/ (one file per page), common.py, assets/ (lookup + sample data for the charts)
+sample_data/ valid and deliberately messy CSV files for testing the batch page
 tests/       smoke tests of the prediction code and the app (pytest)
 reports/     figures and the final report
 ```
@@ -59,7 +61,12 @@ cd notebooks
 jupyter notebook 01_Data_Analysis.ipynb      # Run All (about 30 seconds); creates data/processed/
 jupyter notebook 02_Model_Training.ipynb     # Run All (about 5 minutes); creates models/
 jupyter notebook 03_Experiments_and_Bonus.ipynb  # Run All (about 17 minutes; needs the models from notebook 02)
+cd ..
+python -m src.make_app_assets                # lookup file of the app (state centres, risk reference); needs data/raw
+python -m src.train_candidates               # all candidate models + comparison + evidence for the app (about 3 minutes)
 ```
+The repository already contains the outputs of these steps (`models/`, `app/assets/`), so the app and the tests run without the dataset.
+If `jupyter` / `streamlit` are not recognised on Windows, use `python -m jupyter lab` and `python -m streamlit run app/app.py`.
 
 ## Key design decisions
 
@@ -98,16 +105,28 @@ reliable per-order alarm. Details and caveats: notebook 02, section 18.
 
 ```bash
 pip install -r requirements.txt
-streamlit run app/app.py          # from the repository root; needs models/ (created by notebook 02)
-python -m pytest tests -q         # smoke tests (no dataset needed)
+python -m streamlit run app/app.py     # from the repository root; opens http://localhost:8501
+python -m pytest tests -q              # tests (no dataset needed)
 ```
 
-The user enters an order as it looks at checkout (product, price, freight, weight, volume, states, optional distance, dates, the
-**promised delivery date**, payment). The app returns the predicted delivery time and arrival date, a late-delivery **risk level**,
-the order type (K-Means segment) and the factors behind the risk.
+Pages (sidebar):
+1. **Overview**: objective, users, data, prediction time, headline metrics, workflow.
+2. **Dataset exploration**: statistics and interactive charts (histogram, scatter, box, bar, pie, bubble, line, area, correlation).
+3. **Predict one order**: form for one order (validated); delivery time, late-delivery label **and probability**, order type, risk factors.
+4. **Batch prediction (CSV)**: upload a CSV, see the validation report, get a result for every row (rejected rows are listed with the reason), download the results.
+   Sample files: `sample_data/sample_orders.csv` (valid) and `sample_data/sample_orders_messy.csv` (reordered columns, missing values, unknown categories,
+   text in numeric columns, impossible and extreme values, invalid dates, a promise before the purchase).
+5. **Model comparison**: CV and test metrics, timing and size of every model; predicted vs actual and residuals; confusion matrix, ROC and
+   precision/recall curves with a **decision-threshold explorer**; clustering methods compared.
+6. **Order segments**: cluster profiles and a PCA view.
+
+The sidebar lets the user choose the regression model (Linear Regression / Decision Tree / AdaBoost), the classifier (Logistic Regression /
+Decision Tree / AdaBoost) and the late-delivery threshold. The default of each task is the model selected by cross-validation on training data only.
+Inputs are validated: invalid dates, a promise before the purchase, unknown categories or states, missing or impossible numbers and extreme values
+are handled with a clear message (rejected, or predicted with a warning). Models and preprocessing are loaded from `models/` at start-up; nothing is retrained.
 
 Design decisions (from notebook 03):
-- The risk level is the **percentile of the model score among July-August 2018 orders** (High = top 10 %, Elevated = next 20 %), not a fixed
+- The late-delivery probability comes from a class-balanced model, so it overstates the real chance of being late; it is a score for ranking. The risk level is the **percentile of the model score among July-August 2018 orders** (High = top 10 %, Elevated = next 20 %), not a fixed
   probability threshold, because the absolute scores drift with the promised delivery time.
 - If the distance is unknown it is estimated from the distance between state centres (rough), and the app says so.
 - The app warns for dates outside the training period and for unusual promises, and rejects a promise earlier than the purchase.
